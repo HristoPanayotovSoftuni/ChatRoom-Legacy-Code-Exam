@@ -18,15 +18,15 @@ namespace ChatRoom.Tests.Common
             this.SeedDatabase();
         }
 
-        public ChatUser GuestUser { get; private set; }
+        public ChatUser GuestUser { get; private set; } = null!;
 
-        public ChatUser GuestUserTwo { get; private set; }
+        public ChatUser GuestUserTwo { get; private set; } = null!;
 
-        public ChatUser UserMaria { get; private set; }
+        public ChatUser UserMaria { get; private set; } = null!;
 
-        public Data.ChatRoom LondonChatRoom { get; private set; }
+        public Data.ChatRoom LondonChatRoom { get; private set; } = null!;
 
-        public Data.ChatRoom UniChatRoom { get; private set; }
+        public Data.ChatRoom UniChatRoom { get; private set; } = null!;
 
         public ApplicationDbContext CreateDbContext()
         {
@@ -44,7 +44,7 @@ namespace ChatRoom.Tests.Common
             PasswordHasher<ChatUser> hasher = new PasswordHasher<ChatUser>();
             UpperInvariantLookupNormalizer normalizer = new UpperInvariantLookupNormalizer();
             UserManager<ChatUser> userManager = new UserManager<ChatUser>(
-                userStore, null, hasher, null, null, normalizer, null, null, null);
+                userStore, null!, hasher, null!, null!, normalizer, null!, null!, null!);
 
             // Create GuestUser
             this.GuestUser = new ChatUser

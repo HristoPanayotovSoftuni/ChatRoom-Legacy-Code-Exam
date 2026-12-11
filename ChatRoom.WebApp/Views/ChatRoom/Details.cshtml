@@ -24,8 +24,7 @@
 				<div class="card .bg-light col-12">
 					<div class="card-body">
 						<blockquote class="blockquote mb-0">
-							<p>@message.Content
-							<p>
+							<p>@message.Content</p>
 							<footer class="blockquote-footer">@message.Owner</footer>
 						</blockquote>
 					</div>
@@ -48,7 +47,7 @@
 				{
 					<div class="card .bg-light col-12">
 						<div class="card-body">
-							<p>@username<p>
+							<p>@username</p>
 						</div>
 					</div>
 				}
@@ -89,6 +88,8 @@
 @section Scripts {
 	<script>
 		var messageBody = document.querySelector('#messageBox');
-		messageBody.scrollTop = messageBody.scrollHeight - messageBody.clientHeight;
+		if (messageBody) {
+			messageBody.scrollTop = messageBody.scrollHeight - messageBody.clientHeight;
+		}
 	</script>
 }

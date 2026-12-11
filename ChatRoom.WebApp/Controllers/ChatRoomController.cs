@@ -163,7 +163,7 @@ namespace ChatRoom.WebApp.Controllers
             MembershipResult result = await this.userService
                 .AddUserToRoomAsync(model.Id, userId, this.User.Id());
 
-            return this.MembershipResponse(result, model.Id);
+            return this.MembershipResponse(result, model.Id, nameof(this.AddUser));
         }
 
         [HttpGet]
@@ -186,7 +186,7 @@ namespace ChatRoom.WebApp.Controllers
             MembershipResult result = await this.userService
                 .RemoveUserFromRoomAsync(model.Id, userId, this.User.Id());
 
-            return this.MembershipResponse(result, model.Id);
+            return this.MembershipResponse(result, model.Id, nameof(this.RemoveUser));
         }
 
         private async Task<IActionResult> CheckOwnerAsync(int chatRoomId)
@@ -205,15 +205,31 @@ namespace ChatRoom.WebApp.Controllers
             return null;
         }
 
-        private IActionResult MembershipResponse(MembershipResult result, int chatRoomId)
-            => result switch
+        private IActionResult MembershipResponse(MembershipResult result, int chatRoomId, string listAction)
+        {
+            switch (result)
             {
-                // The details page shows the up-to-date member list.
-                MembershipResult.Success => this.RedirectToAction(nameof(this.Details), new { id = chatRoomId }),
-                MembershipResult.RoomNotFound => this.NotFound(),
-                MembershipResult.UserNotFound => this.NotFound(),
-                MembershipResult.NotOwner => this.Unauthorized(),
-                _ => this.BadRequest(),
+                case MembershipResult.Success:
+                    // The details page shows the up-to-date member list.
+                    return this.RedirectToAction(nameof(this.Details), new { id = chatRoomId });
+                case MembershipResult.RoomNotFound:
+                case MembershipResult.UserNotFound:
+                    return this.NotFound();
+                case MembershipResult.NotOwner:
+                    return this.Unauthorized();
+            }
+
+            // A stale or repeated request (e.g. double click): nothing was changed,
+            // so show the current list again with an explanation.
+            this.TempData["Error"] = result switch
+            {
+                MembershipResult.AlreadyMember => "That user is already a member of this room.",
+                MembershipResult.NotMember => "That user is not a member of this room.",
+                MembershipResult.CannotRemoveOwner => "The room owner cannot be removed from the room.",
+                _ => "The request could not be completed.",
             };
+
+            return this.RedirectToAction(listAction, new { chatRoomId });
+        }
     }
 }

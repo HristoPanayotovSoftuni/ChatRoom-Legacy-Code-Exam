@@ -19,13 +19,13 @@ namespace ChatRoom.Data
 
         [Required]
         [MaxLength(MaxRoomName)]
-        public string Name { get; set; }
+        public string Name { get; set; } = null!;
 
         [Required]
         [ForeignKey(nameof(Owner))]
-        public string OwnerId { get; set; }
+        public string OwnerId { get; set; } = null!;
 
-        public ChatUser Owner { get; init; }
+        public ChatUser Owner { get; init; } = null!;
 
         public ICollection<ChatRoomUser> Members { get; set; }
 

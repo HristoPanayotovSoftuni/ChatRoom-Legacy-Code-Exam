@@ -44,9 +44,10 @@ dotnet user-secrets --project ChatRoom.WebApp set "ConnectionStrings:DefaultConn
 
 or an environment variable `ConnectionStrings__DefaultConnection`.
 
-If you ran an older version of the app before, the existing `ChatRoom` database is
-reused as-is. Drop it (for example `sqllocaldb stop MSSQLLocalDB` then delete the
-database in SSMS) to get a fresh seed.
+`EnsureCreated()` does not change an existing database. To start again from the
+seed data, drop the `ChatRoom` database (in SSMS, Visual Studio's SQL Server Object
+Explorer, or with `sqlcmd -S "(localdb)\mssqllocaldb" -Q "DROP DATABASE ChatRoom"`)
+and start the app again.
 
 ## Build, test and run
 
@@ -91,9 +92,10 @@ Demonstration accounts (password = username):
     not used at runtime, and it pulled in `NuGet.Packaging`/`NuGet.Protocol` versions
     with a known vulnerability). Removed with it an unused
     `Microsoft.AspNetCore.Razor.Language.Intermediate` import in `Register.cshtml.cs`.
-- Test packages updated: `Microsoft.NET.Test.Sdk` 18.0.1, `NUnit` 4.4.0,
-  `NUnit3TestAdapter` 5.2.0, `NUnit.Analyzers` 4.11.2, `coverlet.collector` 6.0.4,
-  `Moq` 4.20.72.
+- Test packages updated: `Microsoft.NET.Test.Sdk` 18.13.0, `NUnit` 4.6.1,
+  `NUnit3TestAdapter` 6.4.0, `NUnit.Analyzers` 4.15.0, `coverlet.collector` 10.1.1,
+  `Moq` 4.20.72. `dotnet list package --vulnerable --include-transitive` reports no
+  vulnerable packages.
 
 ### Service layer
 
@@ -124,8 +126,8 @@ through the service contracts and controller actions. No `Task.Run`, `.Result` o
   owner again on every POST and also that the room and user exist, refuses duplicate
   memberships, refuses removing a non-member, and refuses removing the owner (who
   would otherwise lose access to their own room). Invalid requests change nothing and
-  return 404 (missing room/user), 401 (not the owner) or 400 (duplicate / not a member /
-  owner).
+  return 404 (missing room/user) or 401 (not the owner); a duplicate add, removing a
+  non-member or removing the owner shows an explanation on the Add/Remove page.
 - After a successful change the user is redirected to the room page, which shows the
   updated member list.
 
@@ -134,7 +136,16 @@ through the service contracts and controller actions. No `Task.Run`, `.Result` o
 - Deleting a room explicitly removes its memberships and messages as well.
 - Posting a message now checks that the room exists and that the user is a member
   (before, any logged-in user could post to any room id).
-- Room messages are shown in the order they were posted.
+- Room messages are shown in the order they were posted; members are sorted by name.
+- All MVC POST actions validate the anti-forgery token (global
+  `AutoValidateAntiforgeryTokenAttribute`); the forms already render it.
+- Skeleton bugs fixed: malformed `<p>` markup on the room page, a script error on rooms
+  without messages, the navbar Logout form submitting as GET (two clicks to log out),
+  a script error in `addClass.js` when the mobile menu button is used, and a wrong
+  path to the unobtrusive-validation script on the Login/Register pages (404 with the
+  .NET 10 Identity UI, so client-side validation did not run).
+- Nullable-reference warnings in `ChatRoom.Data/ChatRoom.cs` and `TestDb.cs` resolved;
+  the solution builds with no warnings.
 
 ### Tests
 
