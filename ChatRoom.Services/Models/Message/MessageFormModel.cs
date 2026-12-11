@@ -2,7 +2,7 @@
 
 using static ChatRoom.Data.DataConstants;
 
-namespace ChatRoom.WebApp.Models.Message
+namespace ChatRoom.Services.Models.Message
 {
 	public class MessageFormModel
 	{

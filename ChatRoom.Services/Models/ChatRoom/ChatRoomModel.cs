@@ -1,4 +1,4 @@
-﻿namespace ChatRoom.WebApp.Models.ChatRoom
+﻿namespace ChatRoom.Services.Models.ChatRoom
 {
     public class ChatRoomModel
     {

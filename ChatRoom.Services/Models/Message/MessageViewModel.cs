@@ -1,4 +1,4 @@
-﻿namespace ChatRoom.WebApp.Models.Message
+﻿namespace ChatRoom.Services.Models.Message
 {
     public class MessageViewModel
     {

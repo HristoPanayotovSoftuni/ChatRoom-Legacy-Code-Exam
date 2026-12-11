@@ -1,11 +1,9 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
-using ChatRoom.Data;
+using static ChatRoom.Data.DataConstants;
 
-namespace ChatRoom.WebApp.Models.ChatRoom
+namespace ChatRoom.Services.Models.ChatRoom
 {
-    using static DataConstants;
-
     public class ChatRoomFormModel
     {
         [Required]

@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
-using ChatRoom.WebApp.Models.Message;
+using ChatRoom.Services.Models.Message;
 
-namespace ChatRoom.WebApp.Models.ChatRoom
+namespace ChatRoom.Services.Models.ChatRoom
 {
     public class ChatRoomViewModel
     {

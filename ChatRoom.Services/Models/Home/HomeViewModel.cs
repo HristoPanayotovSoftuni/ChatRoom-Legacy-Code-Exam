@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
-using ChatRoom.WebApp.Models.ChatRoom;
+using ChatRoom.Services.Models.ChatRoom;
 
-namespace ChatRoom.WebApp.Models.Home
+namespace ChatRoom.Services.Models.Home
 {
     public class HomeViewModel
     {
