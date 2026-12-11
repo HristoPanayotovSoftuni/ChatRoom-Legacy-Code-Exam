@@ -9,8 +9,8 @@ Exam instructions: [docs/05.Working-with-Legacy-Code-Exam.docx](docs/05.Working-
 
 ## Student
 
-- **Name:** _TODO: your name_
-- **Class:** _TODO: your class_
+- **Name:** Hristo Panayotov
+- **Class:** 12V
 
 ## Requirements
 
